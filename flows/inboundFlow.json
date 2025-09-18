@@ -1,0 +1,1355 @@
+{
+  "description": "A New Flow",
+  "states": [
+    {
+      "name": "Trigger",
+      "type": "trigger",
+      "transitions": [
+        {
+          "next": "send_message_1",
+          "event": "incomingMessage"
+        },
+        {
+          "next": "split_3",
+          "event": "incomingCall"
+        },
+        {
+          "next": "split_3",
+          "event": "incomingRequest"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": -300,
+          "y": -1580
+        }
+      }
+    },
+    {
+      "name": "ChooseArea",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "next": "selectArea",
+          "event": "keypress"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "speech_timeout": "auto",
+        "offset": {
+          "x": 120,
+          "y": 210
+        },
+        "loop": 1,
+        "finish_on_key": "#",
+        "say": "Presiona 1. si estás en Caquetá, Guaviare o Meta.\nPresiona 2. si estás en Arauca, Atlántico, Bolívar, Casanare, Cesar, La Guajira, Magdalena, Norte de Santander o Santander.\nPresiona 3. si estás en Cauca, Chocó, Nariño o Valle del Cauca.\nPresiona 4. si estás en Antioquia, Bogotá, Boyacá, Cundinamarca o Tolima.\nPresiona 5. si estás un otro departamento.\nPresiona 6. si tienes una sugerencia, denuncia o queja.\nPresiona 7. para repetir este menú.",
+        "language": "es-US",
+        "stop_gather": true,
+        "gather_language": "es-MX",
+        "profanity_filter": "true",
+        "timeout": 5
+      }
+    },
+    {
+      "name": "Welcome_msg",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "BusyHours",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": -120,
+          "y": -670
+        },
+        "loop": 1,
+        "say": "¡Hola! te estás comunicando con la Línea de Atención Nacional a personas refugiadas, migrantes, colombianas desplazadas y retornadas del ACNUR y el Consejo Noruego para Refugiados.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "selectArea",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "next": "ChooseArea",
+          "event": "noMatch"
+        },
+        {
+          "next": "Copy_2_of_SayAndTransferQuejas",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "1",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "next": "enqueue_NO",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "2",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "next": "SayAndTransferURR",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "4",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "next": "SayAndTransferQuejas",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "6",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "next": "SayAndTransfer_occidente",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "3",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "3"
+            }
+          ]
+        },
+        {
+          "next": "SayAndTransferACNUR",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "5",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "encuesta",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "next": "ChooseArea",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "7",
+              "arguments": [
+                "{{widgets.ChooseArea.Digits}}"
+              ],
+              "type": "equal_to",
+              "value": "7"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.ChooseArea.Digits}}",
+        "offset": {
+          "x": 90,
+          "y": 630
+        }
+      }
+    },
+    {
+      "name": "SayAndTransferQuejas",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "send_to_pqrColombia",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": 500,
+          "y": 990
+        },
+        "loop": 1,
+        "say": "Por favor espera en línea, tu llamada será atendida por una persona de nuestro equipo. Te recordamos que tus datos serán tratados de acuerdo a la ley de protección de datos personales y serán protegidos contra cualquier uso o manejo no autorizado.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "SayAndTransferNorOriente",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "send_to_iclaNorOriente",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": -600,
+          "y": 1270
+        },
+        "loop": 1,
+        "say": "Por favor espera en línea, tu llamada será atendida por una persona de nuestro equipo. Te recordamos que tus datos serán tratados de acuerdo a la ley de protección de datos personales y serán protegidos contra cualquier uso o manejo no autorizado.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "Copy_2_of_SayAndTransferQuejas",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "send_to_iclaOriente",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": -390,
+          "y": 640
+        },
+        "loop": 1,
+        "say": "Por favor espera en línea, tu llamada será atendida por una persona de nuestro equipo. Te recordamos que tus datos serán tratados de acuerdo a la ley de protección de datos personales y serán protegidos contra cualquier uso o manejo no autorizado.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "send_to_pqrColombia",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "next": "call_recording_1",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": 500,
+          "y": 1250
+        },
+        "workflow": "WW05180f4efc3fe74fae27235755425086",
+        "channel": "TC4f22f2e3d28a2fd79bc3a48bfd472d4a"
+      }
+    },
+    {
+      "name": "send_to_iclaOriente",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "next": "call_recording_2",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "waitUrl": "",
+        "offset": {
+          "x": -800,
+          "y": 640
+        },
+        "workflow": "WWf80404fd618235c390b6a3ab0a7daca3",
+        "channel": "TC4f22f2e3d28a2fd79bc3a48bfd472d4a",
+        "attributes": "{\"initialQueue\": \"iclaOriente\", \"queueSkill\": \"iclaOriente\"}",
+        "waitUrlMethod": "POST"
+      }
+    },
+    {
+      "name": "call_recording_1",
+      "type": "record-call",
+      "transitions": [
+        {
+          "event": "success"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "record_call": true,
+        "offset": {
+          "x": 510,
+          "y": 1460
+        },
+        "trim": "do-not-trim",
+        "recording_status_callback_method": "POST",
+        "recording_status_callback_events": "completed",
+        "recording_channels": "dual"
+      }
+    },
+    {
+      "name": "call_recording_2",
+      "type": "record-call",
+      "transitions": [
+        {
+          "event": "success"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "record_call": true,
+        "offset": {
+          "x": -1200,
+          "y": 660
+        },
+        "recording_status_callback_method": "POST",
+        "recording_status_callback_events": "in-progress",
+        "recording_channels": "dual"
+      }
+    },
+    {
+      "name": "BusyHours",
+      "type": "run-function",
+      "transitions": [
+        {
+          "next": "cond_horas",
+          "event": "success"
+        },
+        {
+          "event": "fail"
+        }
+      ],
+      "properties": {
+        "service_sid": "ZSd22637aa9d0f73f578dd98d0495961d8",
+        "environment_sid": "ZE6a8d6e5b65d91618c4b9c171ff7ea593",
+        "offset": {
+          "x": 90,
+          "y": -470
+        },
+        "function_sid": "ZH5ac67c0296ab4c2b5c386a23ed526f4a",
+        "parameters": [],
+        "url": "https://functions-service-8982-dev.twil.io/outOfHours"
+      }
+    },
+    {
+      "name": "Mensaje_fueraHorario",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": 1030,
+          "y": -270
+        },
+        "loop": 1,
+        "say": "En este momento nuestro equipo no está disponible.  El horario de atención es de lunes a sábado de ocho de la mañana a seis de la tarde. Te invitamos a comunicarte dentro del horario de atención. Para más información, consulta las páginas web somospanascolombia.com/líneas de atención y nrc.org.co También puedes ingresar a la aplicación ipi.conse.co. Gracias por contactarnos.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "cond_horas",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch"
+        },
+        {
+          "next": "ChooseArea",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "true",
+              "arguments": [
+                "{{widgets.BusyHours.body}}"
+              ],
+              "type": "starts_with",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "next": "ChooseArea",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "If value starts_with false",
+              "arguments": [
+                "{{widgets.BusyHours.body}}"
+              ],
+              "type": "starts_with",
+              "value": "false"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.BusyHours.body}}",
+        "offset": {
+          "x": 480,
+          "y": -520
+        }
+      }
+    },
+    {
+      "name": "send_message_1",
+      "type": "send-message",
+      "transitions": [
+        {
+          "next": "optionMsm",
+          "event": "sent"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": -1390,
+          "y": -1380
+        },
+        "service": "{{trigger.message.InstanceSid}}",
+        "channel": "{{trigger.message.ChannelSid}}",
+        "from": "{{flow.channel.address}}",
+        "to": "{{contact.channel.address}}",
+        "body": "Bienvenido al Consejo Noruego para refugiados. Estás comunicado con la línea de información y orientación a población migrante y refugiada."
+      }
+    },
+    {
+      "name": "optionMsm",
+      "type": "send-and-wait-for-reply",
+      "transitions": [
+        {
+          "next": "split_2",
+          "event": "incomingMessage"
+        },
+        {
+          "event": "timeout"
+        },
+        {
+          "event": "deliveryFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": -1670,
+          "y": -1050
+        },
+        "service": "{{trigger.message.InstanceSid}}",
+        "channel": "{{trigger.message.ChannelSid}}",
+        "from": "{{flow.channel.address}}",
+        "body": "1. para informacion.\n2. para  datos generales",
+        "timeout": "3600"
+      }
+    },
+    {
+      "name": "split_2",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch"
+        },
+        {
+          "next": "send_to_flex_1",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "If value equal_to 1",
+              "arguments": [
+                "{{widgets.optionMsm.inbound.Body}}"
+              ],
+              "type": "equal_to",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.optionMsm.inbound.Body}}",
+        "offset": {
+          "x": -1680,
+          "y": -820
+        }
+      }
+    },
+    {
+      "name": "call_recording_3",
+      "type": "record-call",
+      "transitions": [
+        {
+          "event": "success"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "record_call": true,
+        "offset": {
+          "x": -590,
+          "y": 1730
+        },
+        "trim": "do-not-trim",
+        "recording_status_callback_method": "POST",
+        "recording_status_callback_events": "completed",
+        "recording_channels": "dual"
+      }
+    },
+    {
+      "name": "SayAndTransfer_occidente",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "send_to_Occidente",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": 840,
+          "y": 990
+        },
+        "loop": 1,
+        "say": "Por favor espera en línea, tu llamada será atendida por una persona de nuestro equipo. Te recordamos que tus datos serán tratados de acuerdo a la ley de protección de datos personales y serán protegidos contra cualquier uso o manejo no autorizado.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "send_to_Occidente",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "next": "call_recording_Occidente",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": 840,
+          "y": 1240
+        },
+        "workflow": "WW9715f056d1c48d0141172133e1b0bd20",
+        "channel": "TC4f22f2e3d28a2fd79bc3a48bfd472d4a"
+      }
+    },
+    {
+      "name": "call_recording_Occidente",
+      "type": "record-call",
+      "transitions": [
+        {
+          "event": "success"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "record_call": true,
+        "offset": {
+          "x": 840,
+          "y": 1520
+        },
+        "trim": "do-not-trim",
+        "recording_status_callback_method": "POST",
+        "recording_status_callback_events": "completed",
+        "recording_channels": "dual"
+      }
+    },
+    {
+      "name": "send_to_iclaNorOriente",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "next": "call_recording_3",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": -600,
+          "y": 1480
+        },
+        "workflow": "WWba013f2bb35fd836992f454cdf6cc5d1",
+        "channel": "TC4f22f2e3d28a2fd79bc3a48bfd472d4a"
+      }
+    },
+    {
+      "name": "say_play_1",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "Copy_of_send_to_iclaNorOriente",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Miguel",
+        "offset": {
+          "x": 290,
+          "y": -930
+        },
+        "loop": 1,
+        "say": "Bienvenido al Consejo Noruego para refugiados. Nuestras lineas se encuentran en este momento saturadas, Si requiere informacion  ingrese a nuestro sitio web ipi.conse.co",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "split_3",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "next": "Welcome_msg",
+          "event": "noMatch"
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "503 Nororiente",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:503@contacolombia.sip.twilio.com;transport=TCP"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "600",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:600@contacolombia.sip.twilio.com;transport=TCP"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "504 Nororiente",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:504@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "500",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:500@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "501",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:501@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "502 Panama",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:502@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "next": "say_play_1",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "505 Occidente",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:505@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "506 Oriente",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:506@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "507 Unidad R.R",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:507@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "508 Unidad R.R",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:508@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "509",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "sip:509@contacolombia.sip.twilio.com"
+            }
+          ]
+        },
+        {
+          "next": "say_play_1",
+          "event": "match",
+          "conditions": [
+            {
+              "friendly_name": "If value equal_to sip:402@contacolombia.sip.twilio.com;transport=TCP",
+              "arguments": [
+                "{{trigger.call.From}}"
+              ],
+              "type": "equal_to",
+              "value": "+573228143637"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{trigger.call.From}}",
+        "offset": {
+          "x": -690,
+          "y": -1270
+        }
+      }
+    },
+    {
+      "name": "enqueue_NO",
+      "type": "enqueue-call",
+      "transitions": [
+        {
+          "next": "SayAndTransferNorOriente",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": -600,
+          "y": 1060
+        },
+        "workflow_sid": "WWd2624949be24410d205d28d217284b59"
+      }
+    },
+    {
+      "name": "http_1",
+      "type": "make-http-request",
+      "transitions": [
+        {
+          "next": "say_play_4",
+          "event": "success"
+        },
+        {
+          "next": "say_play_3",
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": 3030,
+          "y": 1130
+        },
+        "method": "POST",
+        "content_type": "application/json;charset=utf-8",
+        "body": "{\n \"recepcion\": [\n        {\n \"pregunta\": \"1\",\n \"respuesta\": \"{{widgets.gather_5.Digits}}\"\n        },\n        {\n \"pregunta\": \"2\",\n \"respuesta\": \"{{widgets.gather_6.Digits}}\"\n        },\n        {\n \"pregunta\": \"3\",\n \"respuesta\": \"{{widgets.gather_3.Digits}}\"\n        },\n        {\n \"pregunta\": \"4\",\n \"respuesta\": \"{{widgets.gather_2.Digits}}\"\n        },\n        {\n \"pregunta\": \"5\",\n \"respuesta\": \"{{widgets.gather_4.Digits}}\"\n        },\n        {\n \"pregunta\": \"6\",\n \"respuesta\": \"{{widgets.gather_1.Digits}}\"\n        }\n    ]\n}",
+        "url": "https://horus.nrc.org.co/twilio/config/Data/"
+      }
+    },
+    {
+      "name": "say_play_3",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "alice",
+        "offset": {
+          "x": 3920,
+          "y": 1400
+        },
+        "loop": 1,
+        "say": "muchas gracias por responder",
+        "language": "es-MX"
+      }
+    },
+    {
+      "name": "say_play_4",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Miguel",
+        "offset": {
+          "x": 2290,
+          "y": 1500
+        },
+        "loop": 1,
+        "say": "muchas gracias por responder",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "gather_1",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "next": "http_1",
+          "event": "keypress"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "speech_timeout": "auto",
+        "offset": {
+          "x": 3190,
+          "y": 830
+        },
+        "loop": 1,
+        "finish_on_key": "#",
+        "say": "¿Qué tan satisfecho estas con el servicio de atención a través de este canal?\npresione del 1 al 5 sabiendo que 5 es muy satisfecho y 1 es muy insastifecho",
+        "language": "es-US",
+        "stop_gather": false,
+        "gather_language": "es-CO",
+        "profanity_filter": "true",
+        "timeout": 4
+      }
+    },
+    {
+      "name": "gather_2",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "next": "gather_4",
+          "event": "keypress"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "speech_timeout": "auto",
+        "offset": {
+          "x": 3690,
+          "y": 600
+        },
+        "loop": 1,
+        "finish_on_key": "#",
+        "say": "¿Tu solicitud o consulta fue resuelta?\nPresione 1 si su consulta fue resuelta, si no presione 2",
+        "language": "es-US",
+        "stop_gather": false,
+        "gather_language": "es-CO",
+        "profanity_filter": "true",
+        "timeout": 4
+      }
+    },
+    {
+      "name": "gather_3",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "next": "gather_2",
+          "event": "keypress"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "speech_timeout": "auto",
+        "offset": {
+          "x": 3000,
+          "y": 520
+        },
+        "loop": 1,
+        "finish_on_key": "#",
+        "say": "En general ¿Qué tan fácil fue gestionar tu solicitud o consulta por este medio?\n presione del 1 al 5 sabiendo que 5 es muy facil y 1 es muy dificil",
+        "language": "es-US",
+        "stop_gather": false,
+        "gather_language": "es-CO",
+        "profanity_filter": "true",
+        "timeout": 4
+      }
+    },
+    {
+      "name": "gather_4",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "next": "gather_1",
+          "event": "keypress"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "speech_timeout": "auto",
+        "offset": {
+          "x": 4040,
+          "y": 830
+        },
+        "loop": 1,
+        "finish_on_key": "#",
+        "say": "¿Cuál fue el principal motivo por el cual se contactó a este canal?\n\nPresione de 1 al 4 teniendo en cuenta las siguientes opciones.\n\n1-Poner una queja, reclamo o retroalimentación.\n\n2-Solicitud de Asistencia.\n\n3-Solicitud de información.\n\n4- Otra solicitud o consulta.",
+        "language": "es-US",
+        "stop_gather": false,
+        "gather_language": "es-CO",
+        "profanity_filter": "true",
+        "timeout": 4
+      }
+    },
+    {
+      "name": "gather_5",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "next": "gather_6",
+          "event": "keypress"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "speech_timeout": "auto",
+        "offset": {
+          "x": 2250,
+          "y": -570
+        },
+        "loop": 1,
+        "finish_on_key": "#",
+        "say": "¿Te contactaste por otro canal para gestionar la misma solicitud o consulta? \nPresione 1 si su respuesta es un si. Presione 2  si su respuesta es un  no",
+        "language": "es-US",
+        "stop_gather": false,
+        "gather_language": "es-CO",
+        "profanity_filter": "true",
+        "timeout": 4
+      }
+    },
+    {
+      "name": "gather_6",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "next": "gather_3",
+          "event": "keypress"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "speech_timeout": "auto",
+        "offset": {
+          "x": 3650,
+          "y": 160
+        },
+        "loop": 1,
+        "finish_on_key": "#",
+        "say": "¿Por cuál de estos canales te contactaste para gestionar la misma solicitud? \n\nPresione de 1 al 5 teniendo en cuenta las siguientes opciones.\n \n1- No te has contactado  \npor ningún canal.\n\n2- Facebook.\n\n3- Miembros de NRC.\n\n4- Por otro medio.\n\n5- Correo electrónico.",
+        "language": "es-US",
+        "stop_gather": false,
+        "gather_language": "es-CO",
+        "profanity_filter": "true",
+        "timeout": 4
+      }
+    },
+    {
+      "name": "send_to_flex_1",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": -1660,
+          "y": -550
+        },
+        "workflow": "WWd2624949be24410d205d28d217284b59",
+        "channel": "TC87a844d5d60516c57f1e467a987fc4a5",
+        "waitUrlMethod": "POST"
+      }
+    },
+    {
+      "name": "Copy_of_send_to_iclaNorOriente",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "next": "Copy_of_call_recording_3",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": 1070,
+          "y": -1100
+        },
+        "workflow": "WWd87bd7a83b998d3c1e901c104139aedf",
+        "channel": "TCf946736cc2ede1b2fff2fb4581f19270",
+        "waitUrlMethod": "POST"
+      }
+    },
+    {
+      "name": "SayAndTransferURR",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "send_to_flex_URR",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": -260,
+          "y": 1060
+        },
+        "loop": 1,
+        "say": "Por favor espera en línea, tu llamada será atendida por una persona de nuestro equipo. Te recordamos que tus datos serán tratados de acuerdo a la ley de protección de datos personales y serán protegidos contra cualquier uso o manejo no autorizado.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "send_to_flex_URR",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "next": "call_recording_URR",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": -250,
+          "y": 1270
+        },
+        "workflow": "WW5cdb93519e790664522d8a5c4eb04229",
+        "channel": "TC4f22f2e3d28a2fd79bc3a48bfd472d4a"
+      }
+    },
+    {
+      "name": "SayAndTransferACNUR",
+      "type": "say-play",
+      "transitions": [
+        {
+          "next": "send_to_flex_ACNUR",
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "voice": "Polly.Lupe-Neural",
+        "offset": {
+          "x": 120,
+          "y": 1000
+        },
+        "loop": 1,
+        "say": "Por favor espera en línea, tu llamada será atendida por una persona de nuestro equipo. Te recordamos que tus datos serán tratados de acuerdo a la ley de protección de datos personales y serán protegidos contra cualquier uso o manejo no autorizado.",
+        "language": "es-US"
+      }
+    },
+    {
+      "name": "send_to_flex_ACNUR",
+      "type": "send-to-flex",
+      "transitions": [
+        {
+          "next": "call_recording_atencionSolidaria",
+          "event": "callComplete"
+        },
+        {
+          "event": "failedToEnqueue"
+        },
+        {
+          "event": "callFailure"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": 110,
+          "y": 1270
+        },
+        "workflow": "WWf3ad57b4505346aa9b2c40bc82599cad",
+        "channel": "TC4f22f2e3d28a2fd79bc3a48bfd472d4a"
+      }
+    },
+    {
+      "name": "call_recording_URR",
+      "type": "record-call",
+      "transitions": [
+        {
+          "event": "success"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "record_call": true,
+        "offset": {
+          "x": -250,
+          "y": 1470
+        },
+        "trim": "do-not-trim",
+        "recording_status_callback_method": "POST",
+        "recording_status_callback_events": "completed",
+        "recording_channels": "dual"
+      }
+    },
+    {
+      "name": "call_recording_atencionSolidaria",
+      "type": "record-call",
+      "transitions": [
+        {
+          "event": "success"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "record_call": true,
+        "offset": {
+          "x": 120,
+          "y": 1470
+        },
+        "trim": "do-not-trim",
+        "recording_status_callback_method": "POST",
+        "recording_status_callback_events": "completed",
+        "recording_channels": "dual"
+      }
+    },
+    {
+      "name": "Copy_of_call_recording_3",
+      "type": "record-call",
+      "transitions": [
+        {
+          "event": "success"
+        },
+        {
+          "event": "failed"
+        }
+      ],
+      "properties": {
+        "record_call": true,
+        "offset": {
+          "x": 1090,
+          "y": -720
+        },
+        "trim": "do-not-trim",
+        "recording_status_callback_method": "POST",
+        "recording_status_callback_events": "completed",
+        "recording_channels": "dual"
+      }
+    },
+    {
+      "name": "Copy_of_BusyHours",
+      "type": "run-function",
+      "transitions": [
+        {
+          "next": "gather_5",
+          "event": "success"
+        },
+        {
+          "event": "fail"
+        }
+      ],
+      "properties": {
+        "offset": {
+          "x": 1540,
+          "y": -820
+        },
+        "parameters": [
+          {
+            "value": "America/Bogota",
+            "key": "timezone"
+          }
+        ],
+        "url": "https://ginger-elk-7512.twil.io/modify-call"
+      }
+    }
+  ],
+  "initial_state": "Trigger",
+  "flags": {
+    "allow_concurrent_calls": true
+  }
+}

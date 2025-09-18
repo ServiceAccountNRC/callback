@@ -1,0 +1,47 @@
+{
+  "name": "functions-service",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "test": "tsc --noEmit",
+    "start": "twilio-run --functions-folder build/functions --assets-folder build/assets",
+    "deploy": "twilio-run deploy --functions-folder dist/functions --assets-folder dist/assets --runtime node12 --override-existing-project",
+    "build": "tsc && npm run build:copy-assets",
+    "webpack": "webpack",
+    "build:copy-assets": "copyfiles src/assets/* src/assets/**/* --up 2 --exclude **/*.ts build/assets/",
+    "webpack:copy-assets": "copyfiles src/assets/* src/assets/**/* --up 2 --exclude **/*.ts dist/assets/",
+    "lint": "eslint --fix-dry-run ./src/**/*.ts",
+    "prestart": "npm run build",
+    "predeploy": "npm run webpack && npm run webpack:copy-assets"
+  },
+  "dependencies": {
+    "@twilio-labs/serverless-runtime-types": "^1.1",
+    "@twilio/flex-dev-utils": "^5.1.1",
+    "moment": "^2.29.1",
+    "moment-timezone": "^0.5.34",
+    "node-fetch": "^2.6.1",
+    "twilio-flex-token-validator": "^1.5.6"
+  },
+  "devDependencies": {
+    "@types/uuid": "^8.3.3",
+    "@typescript-eslint/eslint-plugin": "^4.28.4",
+    "@typescript-eslint/parser": "^4.28.4",
+    "copyfiles": "^2.2.0",
+    "eslint": "^7.31.0",
+    "eslint-config-prettier": "^8.3.0",
+    "eslint-plugin-flowtype": "^5.8.1",
+    "eslint-plugin-import": "^2.23.4",
+    "eslint-plugin-jest": "^24.4.0",
+    "eslint-plugin-prettier": "^3.4.0",
+    "prettier": "^2.3.2",
+    "ts-loader": "^9.2.3",
+    "twilio-run": "^2.6.0",
+    "typescript": "^3.8",
+    "webpack": "^5.38.1",
+    "webpack-cli": "^4.7.2",
+    "webpack-node-externals": "^3.0.0"
+  },
+  "engines": {
+    "node": "12"
+  }
+}
